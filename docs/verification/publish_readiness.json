@@ -1,0 +1,215 @@
+{
+  "verdict": "READY_WITH_WARNINGS",
+  "n_pass": 58,
+  "n_warn": 9,
+  "n_fail": 0,
+  "blocking_issues": [],
+  "warnings": [
+    {
+      "check_id": "I06",
+      "description": "Exact image-file hashes inventoried (identical empty masks may be legitimate)",
+      "metric": "76",
+      "evidence_path": "reports/verification/duplicate_files.csv"
+    },
+    {
+      "check_id": "R05",
+      "description": "Clear-land reflectance and offset-corrected red medians are plausible",
+      "metric": "{\"land_median_outside_0.02_0.4_share\": 0.006903876792352629, \"red_corrected_median_outside_100_6000\": 64}",
+      "evidence_path": "reports/verification/radiometry.csv"
+    },
+    {
+      "check_id": "R06",
+      "description": "Constant/striped/saturated-looking imagery is identified",
+      "metric": "{\"constant_spectral_bands\": 0, \"striped_spectral_bands\": 10, \"identical_all_bands\": 0, \"saturated_pixels_max_share\": 0.0}",
+      "evidence_path": "reports/verification/radiometry.csv"
+    },
+    {
+      "check_id": "G04",
+      "description": "Country-centroid mismatches quantified against coarse world outline",
+      "metric": "{\"mismatches\": 406, \"share\": 0.10545454545454545}",
+      "evidence_path": "reports/verification/country_checks.csv"
+    },
+    {
+      "check_id": "S03",
+      "description": "Nearby train/evaluation chips within 10 km are disclosed",
+      "metric": "{\"chips\": 9, \"share\": 0.007792207792207792}",
+      "evidence_path": "reports/verification/nearest_train_distances.csv"
+    },
+    {
+      "check_id": "S04",
+      "description": "Country/month coincidence is quantified",
+      "metric": "{\"shared_test_events\": 21, \"share\": 0.23076923076923078}",
+      "evidence_path": "reports/verification/temporal_proximity.json"
+    },
+    {
+      "check_id": "E04B",
+      "description": "Siamese beats trivial floors for every represented hazard and E3 expert IoU",
+      "metric": "{\"below_floor\": [{\"hazard\": \"storm\", \"model\": 0.019760086401420397, \"best_floor\": 0.0430463109757529}], \"e4_expert\": 0.4727851328379633, \"e3_expert\": 0.5283005413555687}",
+      "evidence_path": "reports/verification/usability_comparison.json"
+    },
+    {
+      "check_id": "E07",
+      "description": "Six-channel difference CNN classification evaluated with confusion matrices",
+      "metric": "[{\"seed\": 42, \"present_test_classes\": [\"flood\", \"wildfire\", \"storm\", \"no_change\"], \"unrepresented_test_classes\": [\"landslide\", \"volcano\"]}, {\"seed\": 43, \"present_test_classes\": [\"flood\", \"wildfire\", \"storm\", \"no_change\"], \"unrepresented_test_classes\": [\"landslide\", \"volcano\"]}, {\"seed\": 44, \"present_test_classes\": [\"flood\", \"wildfire\", \"storm\", \"no_change\"], \"unrepresented_test_classes\": [\"landslide\", \"volcano\"]}]",
+      "evidence_path": "reports/verification/classification_coverage.json"
+    },
+    {
+      "check_id": "N03",
+      "description": "Starter reaches a useful nonzero model score",
+      "metric": "{\"zero_iou_hazards\": [\"flood\", \"storm\", \"wildfire\"], \"epochs\": 2, \"input_size\": 64}",
+      "evidence_path": "reports/verification/starter_check/metrics.json"
+    }
+  ],
+  "key_numbers": {
+    "chips": 3850,
+    "events_with_chips": 317,
+    "files": 17676,
+    "size_gb": 7.499149707,
+    "upload_unchanged": true,
+    "catalog_events": 400,
+    "countries": 134,
+    "hazard_counts": {
+      "wildfire": 2260,
+      "flood": 1505,
+      "storm": 70,
+      "volcano": 15
+    },
+    "label_source_counts": {
+      "spectral_weak": 2341,
+      "cems": 1509
+    },
+    "expert_share": 0.39194805194805193,
+    "split_counts": {
+      "train": 2695,
+      "test": 578,
+      "val": 577
+    },
+    "geo_holdout_chips": 344
+  },
+  "benchmark": {
+    "E4_test_iou": [
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:all",
+        "hazard": "all",
+        "metric": "iou",
+        "value": 0.4840405227725806,
+        "std": 0.010346220394330845,
+        "n_chips": 578,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:all",
+        "hazard": "flood",
+        "metric": "iou",
+        "value": 0.2781949122004866,
+        "std": 0.015327722105900223,
+        "n_chips": 229,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:all",
+        "hazard": "storm",
+        "metric": "iou",
+        "value": 0.019760086401420397,
+        "std": 0.026683088026250936,
+        "n_chips": 10,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:all",
+        "hazard": "wildfire",
+        "metric": "iou",
+        "value": 0.5089735482273142,
+        "std": 0.013763714226583642,
+        "n_chips": 339,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:cems",
+        "hazard": "all",
+        "metric": "iou",
+        "value": 0.4727851328379633,
+        "std": 0.01227962793263319,
+        "n_chips": 102,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:cems",
+        "hazard": "flood",
+        "metric": "iou",
+        "value": 0.3036068363987106,
+        "std": 0.03337600867509018,
+        "n_chips": 22,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:cems",
+        "hazard": "storm",
+        "metric": "iou",
+        "value": 0.019760086401420397,
+        "std": 0.026683088026250936,
+        "n_chips": 10,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:cems",
+        "hazard": "wildfire",
+        "metric": "iou",
+        "value": 0.51963153342284,
+        "std": 0.015315150115881327,
+        "n_chips": 70,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:spectral_weak",
+        "hazard": "all",
+        "metric": "iou",
+        "value": 0.4855571131285557,
+        "std": 0.010632951830410865,
+        "n_chips": 476,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:spectral_weak",
+        "hazard": "flood",
+        "metric": "iou",
+        "value": 0.2720811587016663,
+        "std": 0.015459831705471936,
+        "n_chips": 207,
+        "runtime_s": 373.1721974999964
+      },
+      {
+        "experiment": "E4",
+        "train_set": "bounded all train",
+        "eval_set": "test:spectral_weak",
+        "hazard": "wildfire",
+        "metric": "iou",
+        "value": 0.507627129608386,
+        "std": 0.013681357023515727,
+        "n_chips": 269,
+        "runtime_s": 373.1721974999964
+      }
+    ]
+  },
+  "runtime_minutes": 35.527591456666656
+}

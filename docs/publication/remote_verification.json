@@ -1,0 +1,46 @@
+{
+  "dataset": "https://www.kaggle.com/datasets/gourabroy553/sentinel2-disaster-change-2026",
+  "dataset_version": 1,
+  "kaggle_listing_check": {
+    "method": "GetDatabundleExternalChildren walk of all directories (web session); SHA-256 of sorted 'path:size' lines",
+    "files": 17704,
+    "digest": "f4a199a28b6ba0cbecff794020b4f8f1dbe6e78c56a064618009ca298a91e848",
+    "expected_local_digest": "f4a199a28b6ba0cbecff794020b4f8f1dbe6e78c56a064618009ca298a91e848",
+    "match": true
+  },
+  "full_content_hash_check": {
+    "method": "Private Kaggle notebook s2e-publication-integrity-check (version 1, 774.6 s, internet off) hashed every mounted file; SHA-256 of sorted 'path:size:sha256' lines",
+    "mount_root": "/kaggle/input/datasets/gourabroy553/sentinel2-disaster-change-2026",
+    "files": 17704,
+    "remote_digest": "12743268503b376a725cb46d89286829d1fc6add27f4dd13553c321cf40baa3e",
+    "expected_local_digest": "12743268503b376a725cb46d89286829d1fc6add27f4dd13553c321cf40baa3e",
+    "match": true,
+    "group_digests_match": {"(root)": true, "images/pre": true, "images/post": true, "masks": true, "masks_severity": true, "previews": true, "source": true}
+  },
+  "triplets_opened_on_kaggle": [
+    {"chip": "EV2026_0001_1919_253", "hazard": "wildfire", "pre": "11x256x256 uint16", "post": "11x256x256", "mask": "1x256x256 uint8", "crs": "EPSG:32630", "crs_equal": true, "transform_equal": true, "mask_values": [0, 1, 255]},
+    {"chip": "EV2026_0013_1867_279", "hazard": "flood", "pre": "11x256x256 uint16", "post": "11x256x256", "mask": "1x256x256 uint8", "crs": "EPSG:32633", "crs_equal": true, "transform_equal": true, "mask_values": [0, 1, 255]},
+    {"chip": "EV2026_0024_2263_240", "hazard": "storm", "pre": "11x256x256 uint16", "post": "11x256x256", "mask": "1x256x256 uint8", "crs": "EPSG:32629", "crs_equal": true, "transform_equal": true, "mask_values": [0, 1, 255]},
+    {"chip": "EV2026_0025_623_281", "hazard": "volcano", "pre": "11x256x256 uint16", "post": "11x256x256", "mask": "1x256x256 uint8", "crs": "EPSG:32615", "crs_equal": true, "transform_equal": true, "mask_values": [0, 255]}
+  ],
+  "band_order_on_kaggle": ["B02", "B03", "B04", "B08", "B05", "B06", "B07", "B8A", "B11", "B12", "SCL"],
+  "csv_parquet_row_counts_equal": {"chips": true, "events": true, "scenes": true, "bands": true, "daily_counts": true},
+  "companion_notebook": {
+    "url": "https://www.kaggle.com/code/gourabroy553/sentinel-2-disaster-change-2026-first-look",
+    "version": 1,
+    "run": "49.4 s, successful, internet off, default CPU session",
+    "errors": 0,
+    "attached_dataset": "gourabroy553/sentinel2-disaster-change-2026, databundleVersionId 24532845 (dataset version 1)",
+    "key_outputs": {"pairs": 3850, "events": 317, "catalog_rows": 400, "example_chip": "EV2026_0057_1893_242", "demo_iou_24_expert_pairs": 0.464, "pytorch_dataset_item": "(6,256,256),(6,256,256),(256,256)"}
+  },
+  "page_settings_applied": {
+    "title": "Sentinel-2 Disaster Change 2026",
+    "subtitle": "Before/after Sentinel-2 pairs with change masks for 2026 floods and wildfires",
+    "license": "CC BY 4.0 (licenseId 13)",
+    "update_frequency": "never",
+    "tags": ["Natural Disasters", "Earth and Nature", "Computer Vision", "Image", "Environment"],
+    "provenance": "sources and collection methodology set",
+    "column_descriptions": "184 columns across 10 tables; no column missing a description",
+    "file_descriptions": "all 14 root files (tables, GeoJSON, README, LICENSES)"
+  }
+}
